@@ -264,7 +264,15 @@ def extract_text_from_pdf_stream(pdf_bytes):
 USERS_FILE = STORAGE_DIR / "users.json"
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://muryznvaxzszcffrbxpv.supabase.co")
 SUPABASE_SERVICE_ROLE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im11cnl6bnZheHpzemNmZnJieHB2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDQ0MTE2OSwiZXhwIjoyMTAwMDE3MTY5fQ.SpYzAP5ej1jUKyIPGSowyZrG_eeox50HmKnP1r81a24")
-SUPABASE_ANON_KEY = os.environ.get("SUPABASE_ANON_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im11cnl6bnZheHpzemNmZnJieHB2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ0NDExNjksImV4cCI6MjEwMDAxNzE2OX0.RHa_GLUGiRTVBGGCPvOcoLH6rh4IhyNM7YJWeJvI4Uo")
+SUPABASE_ANON_KEY = os.environ.get("SUPABASE_PUBLISHABLE_KEY") or os.environ.get("SUPABASE_ANON_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im11cnl6bnZheHpzemNmZnJieHB2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ0NDExNjksImV4cCI6MjEwMDAxNzE2OX0.RHa_GLUGiRTVBGGCPvOcoLH6rh4IhyNM7YJWeJvI4Uo")
+
+def supabase_headers(key, extra=None):
+    h = {"apikey": key}
+    if key and not (key.startswith("sb_secret_") or key.startswith("sb_publishable_")):
+        h["Authorization"] = f"Bearer {key}"
+    if extra:
+        h.update(extra)
+    return h
 
 def dispatch_external_engine(engine, prompt, system_prompt, api_key, history=None, target_model=None):
     engine_lower = (engine or "").lower()
@@ -432,8 +440,7 @@ def handle_user_login(login_input, password_input):
             url = f"{SUPABASE_URL}/auth/v1/token?grant_type=password"
             payload = json.dumps({"email": email, "password": pwd_clean}).encode("utf-8")
             req = urllib.request.Request(url, data=payload, headers={
-                "apikey": SUPABASE_ANON_KEY,
-                "Authorization": f"Bearer {SUPABASE_ANON_KEY}",
+                **supabase_headers(SUPABASE_ANON_KEY),
                 "Content-Type": "application/json"
             })
             with urllib.request.urlopen(req, timeout=10) as resp:
@@ -489,8 +496,7 @@ def handle_user_register(login_input, password_input, name_input=None):
     }
     try:
         req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={
-            "apikey": SUPABASE_SERVICE_ROLE_KEY,
-            "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+            **supabase_headers(SUPABASE_SERVICE_ROLE_KEY),
             "Content-Type": "application/json"
         })
         with urllib.request.urlopen(req, timeout=10) as resp:
@@ -543,8 +549,7 @@ def handle_user_vault_update(user_id, login_key, vault_data):
         try:
             url = f"{SUPABASE_URL}/auth/v1/admin/users/{user_id}"
             req_get = urllib.request.Request(url, headers={
-                "apikey": SUPABASE_SERVICE_ROLE_KEY,
-                "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}"
+                **supabase_headers(SUPABASE_SERVICE_ROLE_KEY),
             })
             with urllib.request.urlopen(req_get, timeout=10) as r_get:
                 u_obj = json.loads(r_get.read().decode("utf-8"))
@@ -553,8 +558,7 @@ def handle_user_vault_update(user_id, login_key, vault_data):
                 v.update(vault_data)
                 meta["montanha_vault"] = v
                 req_put = urllib.request.Request(url, data=json.dumps({"user_metadata": meta}).encode("utf-8"), method="PUT", headers={
-                    "apikey": SUPABASE_SERVICE_ROLE_KEY,
-                    "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+                    **supabase_headers(SUPABASE_SERVICE_ROLE_KEY),
                     "Content-Type": "application/json"
                 })
                 with urllib.request.urlopen(req_put, timeout=10):
@@ -580,8 +584,7 @@ def fetch_cloud_chats(user_id):
     try:
         url = f"{SUPABASE_URL}/storage/v1/object/public/studio-forms-backup/chats/{safe_uid}.json"
         req = urllib.request.Request(url, headers={
-            "apikey": SUPABASE_SERVICE_ROLE_KEY,
-            "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}"
+            **supabase_headers(SUPABASE_SERVICE_ROLE_KEY),
         })
         with urllib.request.urlopen(req, timeout=5) as resp:
             data = json.loads(resp.read().decode("utf-8"))
@@ -643,8 +646,7 @@ def sync_cloud_chats(user_id, local_chats, deleted_ids=None):
     try:
         url = f"{SUPABASE_URL}/storage/v1/object/studio-forms-backup/chats/{safe_uid}.json"
         req = urllib.request.Request(url, data=payload, headers={
-            "apikey": SUPABASE_SERVICE_ROLE_KEY,
-            "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+            **supabase_headers(SUPABASE_SERVICE_ROLE_KEY),
             "Content-Type": "application/json",
             "x-upsert": "true"
         }, method="POST")
@@ -676,8 +678,7 @@ def delete_cloud_chat(user_id, chat_id):
         try:
             url = f"{SUPABASE_URL}/storage/v1/object/studio-forms-backup/chats/{safe_uid}.json"
             req = urllib.request.Request(url, data=payload, headers={
-                "apikey": SUPABASE_SERVICE_ROLE_KEY,
-                "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+                **supabase_headers(SUPABASE_SERVICE_ROLE_KEY),
                 "Content-Type": "application/json",
                 "x-upsert": "true"
             }, method="POST")
@@ -859,8 +860,7 @@ class handler(BaseHTTPRequestHandler):
                         storage_url,
                         data=pdf_data,
                         headers={
-                            "apikey": SUPABASE_SERVICE_ROLE_KEY,
-                            "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+                            **supabase_headers(SUPABASE_SERVICE_ROLE_KEY),
                             "Content-Type": "application/pdf",
                             "x-upsert": "true"
                         },
@@ -1206,8 +1206,7 @@ class handler(BaseHTTPRequestHandler):
                     storage_url,
                     data=audio_data,
                     headers={
-                        "apikey": SUPABASE_SERVICE_ROLE_KEY,
-                        "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+                        **supabase_headers(SUPABASE_SERVICE_ROLE_KEY),
                         "Content-Type": "audio/mpeg",
                         "x-upsert": "true"
                     },
