@@ -1,0 +1,293 @@
+{
+  "nodes": [
+    {
+      "id": "api/index.py",
+      "label": "index.py",
+      "type": "code",
+      "size": 107281,
+      "exports": [],
+      "functions": [
+        "get_global_vault_memory",
+        "build_continuity_instruction",
+        "build_gemini_contents",
+        "build_system_prompt",
+        "fetch_duckduckgo_results",
+        "get_live_web_context",
+        "extract_text_from_pdf_stream",
+        "supabase_headers",
+        "dispatch_external_engine",
+        "synthesize_speech_bytes",
+        "load_local_users",
+        "save_local_users",
+        "auth_format_email",
+        "handle_user_login",
+        "handle_user_register",
+        "handle_user_vault_update",
+        "fetch_cloud_chats",
+        "sync_cloud_chats",
+        "delete_cloud_chat",
+        "handler"
+      ]
+    },
+    {
+      "id": "public/index.html",
+      "label": "index.html",
+      "type": "view",
+      "size": 251415,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "public/manifest.json",
+      "label": "manifest.json",
+      "type": "code",
+      "size": 767,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "public/sw.js",
+      "label": "sw.js",
+      "type": "code",
+      "size": 1464,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "README.md",
+      "label": "README.md",
+      "type": "code",
+      "size": 711,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "server.py",
+      "label": "server.py",
+      "type": "code",
+      "size": 120990,
+      "exports": [],
+      "functions": [
+        "extract_text_from_pdf_stream",
+        "get_chats_index",
+        "save_chats_index",
+        "get_chat_messages",
+        "save_chat_messages",
+        "supabase_headers",
+        "load_local_users",
+        "save_local_users",
+        "auth_format_email",
+        "handle_user_login",
+        "handle_user_register",
+        "handle_user_vault_update",
+        "fetch_cloud_chats",
+        "sync_cloud_chats",
+        "delete_cloud_chat",
+        "load_prefs",
+        "save_prefs",
+        "get_global_vault_memory",
+        "build_continuity_instruction",
+        "build_gemini_contents",
+        "build_system_prompt",
+        "fetch_duckduckgo_results",
+        "get_live_web_context",
+        "dispatch_external_engine",
+        "synthesize_speech_bytes",
+        "GeminiStudioHandler",
+        "run_server"
+      ]
+    },
+    {
+      "id": "storage/chats/test_memory.json",
+      "label": "test_memory.json",
+      "type": "code",
+      "size": 1248,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "storage/chats_3f954063-c246-4989-8f48-dc84a12f5be3.json",
+      "label": "chats_3f954063-c246-4989-8f48-dc84a12f5be3.json",
+      "type": "code",
+      "size": 14547,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "storage/chats_index.json",
+      "label": "chats_index.json",
+      "type": "code",
+      "size": 2,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "storage/chats_test_user.json",
+      "label": "chats_test_user.json",
+      "type": "code",
+      "size": 60,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "storage/chat_history.json",
+      "label": "chat_history.json",
+      "type": "code",
+      "size": 2122,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "storage/global_vault.json",
+      "label": "global_vault.json",
+      "type": "code",
+      "size": 559,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "storage/index.json",
+      "label": "index.json",
+      "type": "code",
+      "size": 2,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "storage/preferences.json",
+      "label": "preferences.json",
+      "type": "code",
+      "size": 346,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "storage/users.json",
+      "label": "users.json",
+      "type": "code",
+      "size": 12271,
+      "exports": [],
+      "functions": []
+    },
+    {
+      "id": "vercel.json",
+      "label": "vercel.json",
+      "type": "code",
+      "size": 190,
+      "exports": [],
+      "functions": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "api/index.py",
+      "target": "os",
+      "type": "imports"
+    },
+    {
+      "source": "api/index.py",
+      "target": "json",
+      "type": "imports"
+    },
+    {
+      "source": "api/index.py",
+      "target": "base64",
+      "type": "imports"
+    },
+    {
+      "source": "api/index.py",
+      "target": "time",
+      "type": "imports"
+    },
+    {
+      "source": "api/index.py",
+      "target": "re",
+      "type": "imports"
+    },
+    {
+      "source": "api/index.py",
+      "target": "hashlib",
+      "type": "imports"
+    },
+    {
+      "source": "api/index.py",
+      "target": "urllib.request",
+      "type": "imports"
+    },
+    {
+      "source": "api/index.py",
+      "target": "urllib.parse",
+      "type": "imports"
+    },
+    {
+      "source": "api/index.py",
+      "target": "http.server",
+      "type": "imports"
+    },
+    {
+      "source": "api/index.py",
+      "target": "pathlib",
+      "type": "imports"
+    },
+    {
+      "source": "server.py",
+      "target": "os",
+      "type": "imports"
+    },
+    {
+      "source": "server.py",
+      "target": "sys",
+      "type": "imports"
+    },
+    {
+      "source": "server.py",
+      "target": "json",
+      "type": "imports"
+    },
+    {
+      "source": "server.py",
+      "target": "uuid",
+      "type": "imports"
+    },
+    {
+      "source": "server.py",
+      "target": "time",
+      "type": "imports"
+    },
+    {
+      "source": "server.py",
+      "target": "re",
+      "type": "imports"
+    },
+    {
+      "source": "server.py",
+      "target": "hashlib",
+      "type": "imports"
+    },
+    {
+      "source": "server.py",
+      "target": "urllib.request",
+      "type": "imports"
+    },
+    {
+      "source": "server.py",
+      "target": "urllib.parse",
+      "type": "imports"
+    },
+    {
+      "source": "server.py",
+      "target": "threading",
+      "type": "imports"
+    },
+    {
+      "source": "server.py",
+      "target": "http.server",
+      "type": "imports"
+    },
+    {
+      "source": "server.py",
+      "target": "pathlib",
+      "type": "imports"
+    }
+  ]
+}
